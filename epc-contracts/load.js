@@ -88,9 +88,10 @@ function line(col){o.push(col+' RG .7 w 48 '+(y-7)+' m 547 '+(y-7)+' l S')}
 function head(){y-=6;text(48,'Machine',10,true,GREY);text(316,'Number',10,true,GREY);text(378,'HP each',10,true,GREY);text(454,'HP',10,true,GREY);text(526,'kW',10,true,GREY);line(INK);y-=22}
 function page(){o=[];pages.push(o);y=780}
 page();
-if(L)o.push('q '+(60*L.w/L.h).toFixed(2)+' 0 0 60 48 746 cm /Im Do Q');
-y=792;text(110,'Circars Lakshmi Mill Stores',14,true);y-=16;text(110,'12-10-58, Circars House, One Town, Vijayawada 520001, Andhra Pradesh',9.5,false,GREY);y-=14;text(110,'Call or WhatsApp +91 99490 00200     circars@naganna.in     circarslakshmi.com',9.5,false,GREY);
-y=704;text(48,'Connected load estimate',22,true);y-=22;text(48,'Rice mill: '+name(now),12);
+if(L)o.push('q '+(92*L.w/L.h).toFixed(2)+' 0 0 92 '+(547-92*L.w/L.h).toFixed(2)+' 708 cm /Im Do Q');
+y=786;text(48,'Circars Lakshmi Mill Stores',15,true);y-=3;
+['12-10-58, Circars House','One Town, Vijayawada 520001','Andhra Pradesh','GSTIN 37AACFC0544M1ZH','Call or WhatsApp +91 99490 00200     circars@naganna.in     circarslakshmi.com'].forEach(function(t){y-=14;text(48,t,10,false,GREY)});
+y=672;text(48,'Connected load estimate',22,true);y-=22;text(48,'Rice mill: '+name(now),12);
 var t=new Date(),M='January February March April May June July August September October November December'.split(' ');y-=17;text(48,'Date: '+t.getDate()+' '+M[t.getMonth()]+' '+t.getFullYear(),12,false,GREY);y-=30;head();
 on.forEach(function(m){if(y<110){page();head()}var h=m.hp*m.qty;hp+=h;cnt+=m.qty;var nm=m.name+(m.after?' ('+m.after+')':'');text(48,nm,10.5);if(m.spec)text(54+wide(nm,10.5),m.spec,8.5,false,GREY);num(352,String(m.qty),10.5);num(416,n(m.hp),10.5);num(468,n(h),10.5);num(547-7,(h/HP).toFixed(2),10.5);line('.86 .867 .882');y-=22});
 if(y<120)page();
