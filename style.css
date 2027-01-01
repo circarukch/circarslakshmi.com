@@ -31,8 +31,20 @@ header nav a:hover{background:var(--tint)}
 .btn.small{min-height:44px;padding:0 18px;font-size:16px}
 .btn.line{background:var(--tint);color:var(--ink)}.btn.line:hover{background:#e6e6e9}
 .btn.white{background:#fff;color:var(--red)}.btn.white:hover{background:var(--ink);color:#fff}
-@media(max-width:719px){.hero{height:calc(100vh - 104px)!important;min-height:520px}html{scroll-padding-top:116px}header .in{flex-wrap:wrap;justify-content:space-between;height:auto;padding-top:8px}.logo img{height:48px}header nav{order:3;width:100%;margin:4px 0 0}header nav a{flex:1;text-align:center;padding:9px 6px}.acts{margin-left:0}}
-@media(max-width:359px){.btn.small{padding:0 13px;font-size:15px}.btn.small svg{margin-right:6px}}
+.mbtn{display:none}
+@media(max-width:719px){
+.hero{height:calc(100vh - 68px)!important;min-height:520px}
+header .in{flex-wrap:wrap;min-height:68px;height:auto}.logo{margin-right:auto}.logo img{height:48px}
+header nav{order:3;width:100%;margin:0}header nav a{flex:1;text-align:center}.acts{margin-left:0}
+.mbtn:not([hidden]){display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:8px;padding:0;border:0;border-radius:50%;background:var(--tint);color:var(--ink);cursor:pointer;flex:none}
+.mbtn:focus-visible{outline:3px solid #2f6fed;outline-offset:3px}
+.mbtn svg{width:22px;height:22px}.mbtn .x,.open .mbtn .o{display:none}.open .mbtn .x{display:inline}
+.js nav{display:none;position:absolute;left:0;right:0;top:100%;width:auto;flex-direction:column;max-height:calc(100vh - 68px);overflow-y:auto;padding:4px 18px 18px;padding:4px max(18px,4vw) 18px;background:#fff;box-shadow:0 18px 30px rgba(17,18,20,.14)}
+.js.open nav{display:flex}
+.js nav a{flex:none;text-align:left;padding:16px 4px;font-size:20px;border-radius:0;border-top:1px solid #e4e5e8}
+}
+@media(max-width:419px){.acts .btn svg{display:none}.btn.small{padding:0 15px}}
+@media(max-width:359px){.btn.small{padding:0 12px;font-size:15px}.mbtn:not([hidden]),.acts .btn+.btn{margin-left:6px}}
 .btns{display:flex;flex-wrap:wrap;margin:22px -10px -10px 0}.btns .btn{margin:0 10px 10px 0}
 .hero{position:relative;padding:0;height:600px;height:clamp(540px,calc(100vh - 76px),800px);background:var(--ink);color:#fff;overflow:hidden}
 .slide{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
