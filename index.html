@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" href="favicon.png?v=2" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Circars Lakshmi Mill Stores","url":"https://circarslakshmi.com/","image":"https://circarslakshmi.com/img/share.jpg","foundingDate":"1918","telephone":"+919949000200","email":"circars@naganna.in","address":{"@type":"PostalAddress","streetAddress":"12-10-58, Circars House, One Town","addressLocality":"Vijayawada","postalCode":"520001","addressRegion":"Andhra Pradesh","addressCountry":"IN"}}</script>
 </head>
 <body id="top">
@@ -28,11 +28,13 @@
 <button type="button" class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false" aria-controls="menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div></header>
 <main id="main">
-<section class="hero" aria-label="Highlights">
-<div class="slide on"><img src="img/plant.jpg" width="1140" height="855" alt="Blue rice mill with dryer and elevator towers beside a green field"><div class="in"><div><h1>Spiral ducts and box bins for modern mills</h1><p>Made by us to fit your mill, and installed on your site.</p><div class="btns"><a class="btn" href="#spiral-ducts">Spiral Ducts</a><a class="btn white" href="#box-bins">Box Bins</a></div></div></div></div>
-<div class="slide"><img src="img/hero.jpg" width="1378" height="634" alt="Blue steel storage bins being installed by crane at a mill"><div class="in"><div><h2>From our drawings to your site</h2><p>Our team builds your bins and installs them at your mill.</p><a class="btn" href="#box-bins">See Box Bins</a></div></div></div>
-<div class="ctl in" hidden><button type="button" id="s1" aria-label="Show slide 1">1</button><button type="button" id="s2" aria-label="Show slide 2">2</button><button type="button" id="play" aria-label="Pause slides"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 5v10M13 5v10"/><path class="pl" d="M7 4.5v11l8.5-5.500z"/></svg></button></div>
-</section>
+<section class="hero"><div class="in">
+<div class="lead"><h1>World-class machines make our Spiral Ducts and Box Bins</h1><p>We form, cut and bend steel on <span class="nw">state-of-the-art</span> equipment.</p></div>
+<ul class="machines" tabindex="0" aria-label="Our machines">
+<li><img src="img/spiral-former.jpg" width="1080" height="640" alt="Blue spiral duct forming machine winding a steel strip into a duct"><h2>Spiral duct forming machine</h2><p>Winds steel strip into our Spiral Ducts.</p></li>
+<li><img src="img/laser-cutter.jpg" width="1080" height="640" alt="Blue and white fibre laser metal cutting machine with its control cabinet"><h2>Fibre laser cutting machine</h2><p>Cuts sheet metal to shape.</p></li>
+<li><img src="img/press-brake.jpg" width="1080" height="640" alt="Hydraulic press brake with a digital control panel"><h2>Hydraulic press brake</h2><p>Bends steel sheet with digital control.</p></li>
+</ul></div></section>
 <section id="spiral-ducts"><div class="in feat">
 <img src="img/duct.jpg" width="602" height="452" alt="Stack of galvanised spiral ducts">
 <div><h2>Spiral Ducts</h2>
@@ -81,12 +83,6 @@ function menu(o){H.classList.toggle('open',o);M.setAttribute('aria-expanded',o?'
 H.classList.add('js');M.hidden=false;
 d.addEventListener('click',function(e){if(M.contains(e.target))menu(!H.classList.contains('open'));else if(e.target.closest('#menu a')||!H.contains(e.target))menu(false)});
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&H.classList.contains('open')){menu(false);M.focus()}});
-var h=d.querySelector('.hero'),S=h.querySelectorAll('.slide'),B=[d.getElementById('s1'),d.getElementById('s2')],P=d.getElementById('play'),n=0,t;
-function show(i){n=i;for(var k=0;k<2;k++){S[k].className=k===i?'slide on':'slide';if(k===i){B[k].setAttribute('aria-current','true')}else{B[k].removeAttribute('aria-current')}}}
-function run(on){clearInterval(t);t=on?setInterval(function(){show(1-n)},7000):0;h.classList.toggle('stop',!on);P.setAttribute('aria-label',on?'Pause slides':'Play slides')}
-B.forEach(function(b,i){b.onclick=function(){show(i);run(false)}});
-P.onclick=function(){run(!t)};
-h.querySelector('.ctl').hidden=false;show(0);run(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches));
 })()</script>
 </body>
 </html>
