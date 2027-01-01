@@ -58,6 +58,20 @@ header nav{order:3;width:100%;margin:0}header nav a{flex:1;text-align:center}.ac
 .flush{padding-left:0;padding-right:0}
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,96px);align-items:center}
 .feat>img{width:100%;height:100%;min-height:420px;max-height:640px;object-fit:cover;border-radius:var(--r)}
+.track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:var(--r);background:var(--tint)}
+.track::-webkit-scrollbar{display:none}
+.track li{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;height:0;padding-top:68%;overflow:hidden}
+.track img,.track video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;right:14px;bottom:14px;width:48px;height:48px;border:0;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(17,18,20,.72);color:#fff;cursor:pointer}
+.play svg{width:24px;height:24px}.play .pl{fill:currentColor}.play .pa,.play.on .pl{display:none}.play.on .pa{display:inline}
+.bar{display:flex;align-items:center;margin-top:12px}.bar[hidden]{display:none}
+.dots{display:flex;margin-right:auto;margin-left:-5px}
+.dots button{width:36px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.dots button:before{content:"";display:block;width:9px;height:9px;margin:0 auto;border-radius:9px;background:#c5c7cd;transition:width .2s,background .2s}
+.dots button[aria-current]:before{width:26px;background:var(--red)}
+.prev,.next{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:8px;padding:0;border:0;border-radius:50%;background:var(--tint);color:var(--ink);cursor:pointer}
+.prev:hover,.next:hover{background:#e6e6e9}.prev:disabled,.next:disabled{opacity:.35;cursor:default}
+.slider button:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
 .flip>img{order:2;object-position:50% 40%}
 .feat p{font-size:19px;margin-top:18px;max-width:32em}.feat .also{font-size:16px}
 .facts{margin-top:26px}.facts li{padding:14px 0;border-top:1px solid #dcdde1;color:var(--soft);font-size:16px}
