@@ -1,7 +1,7 @@
 (function(){
 var d=document,H=d.querySelector('header'),M=d.getElementById('mbtn');
 // Menu order: the link marked data-first stays on top, all others are sorted A to Z.
-// To add a product, add its link to the menu in index.html and about-us/index.html.
+// To add a product, add its link to the menu in index.html, about-us/index.html and epc-contracts/index.html.
 var U=d.getElementById('menu');
 [].slice.call(U.querySelectorAll('a:not([data-first])')).sort(function(a,b){return a.textContent.trim().localeCompare(b.textContent.trim(),'en',{sensitivity:'base'})}).forEach(function(a){U.appendChild(a)});
 function menu(o){H.classList.toggle('open',o);M.setAttribute('aria-expanded',o?'true':'false')}
