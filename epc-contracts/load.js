@@ -25,8 +25,6 @@ var LIST=[
 ['Elevator',1,'AA 05']
 ]],
 [2,'Trading'],
-[3,'CMR'],
-[3,'Private Market'],
 [4,'CMR'],
 [4,'Private Market'],
 [6,'CMR'],
