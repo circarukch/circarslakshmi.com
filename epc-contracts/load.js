@@ -24,7 +24,30 @@ var LIST=[
 ['Rice Grader',1.5,'8 x 3 Double Deck'],
 ['Elevator',1,'AA 05']
 ]],
-[2,'Trading'],
+[2,'Trading',[
+['Loading Elevator',2,'AA 08'],
+['Paddy Sieve',2,'8 x 4 Double Deck'],
+['Elevator',1.5,'AA 06'],
+['Paddy Cleaner',5,'Drum Sieve + Inbuilt Blower + Destoner'],
+['Elevator',1.5,'AA 06'],
+['Manual Rubber Sheller',10,'10 Inch AL Drum Rubber Rolls'],
+['Husk Aspirator',3,'36 Inches SS'],
+['Elevator',1.5,'AA 06'],
+['Separator',2,'8 Tray Counter Weight Model'],
+['Elevator (for full rice)',1,'AA 05'],
+['Elevator (for mixture)',1.5,'AA 06'],
+['Magnetic Cleaner',1.5,'600 MM Width'],
+['Whitener',20,'5 Stones'],
+['Elevator',1,'AA 05'],
+['Super Glazer',30,'Poly M3'],
+['Bran Blower',7.5,'Cast Iron BB 10'],
+['Cheeru Blower',5,'Cast Iron BB 8'],
+['Elevator',1,'AA 05'],
+['Rice Shifter',1.5,'5 Trays and 4 Outputs'],
+['Elevator',1,'AA 05'],
+['Compressor',10,'120 Channels, 2 Chute'],
+['Elevator',1,'AA 05']
+]],
 [4,'CMR'],
 [4,'Private Market'],
 [6,'CMR'],
@@ -90,8 +113,8 @@ if(L)o.push('q '+(92*L.w/L.h).toFixed(2)+' 0 0 92 '+(547-92*L.w/L.h).toFixed(2)+
 y=786;text(48,'Circars Lakshmi Mill Stores',15,true);y-=3;
 ['12-10-58, Circars House','One Town, Vijayawada 520001','Andhra Pradesh','GSTIN 37AACFC0544M1ZH','Call or WhatsApp +91 99490 00200     circars@naganna.in     circarslakshmi.com'].forEach(function(t){y-=14;text(48,t,10,false,GREY)});
 y=672;text(48,'Connected load estimate',22,true);y-=22;text(48,'Rice mill: '+name(now),12);
-var t=new Date(),M='January February March April May June July August September October November December'.split(' ');y-=17;text(48,'Date: '+t.getDate()+' '+M[t.getMonth()]+' '+t.getFullYear(),12,false,GREY);y-=30;head();
-on.forEach(function(m){if(y<110){page();head()}var h=m.hp*m.qty;hp+=h;cnt+=m.qty;var nm=m.name+(m.after?' ('+m.after+')':'');text(48,nm,10.5);if(m.spec)text(54+wide(nm,10.5),m.spec,8.5,false,GREY);num(352,String(m.qty),10.5);num(416,n(m.hp),10.5);num(468,n(h),10.5);num(547-7,(h/HP).toFixed(2),10.5);line('.86 .867 .882');y-=22});
+var t=new Date(),M='January February March April May June July August September October November December'.split(' ');y-=17;text(48,'Date: '+t.getDate()+' '+M[t.getMonth()]+' '+t.getFullYear(),12,false,GREY);y-=30;head();var gap=Math.max(18,Math.min(22,Math.floor((y-120)/on.length*100)/100)); // closer rows keep a long list on one page
+on.forEach(function(m){if(y<110){page();head()}var h=m.hp*m.qty;hp+=h;cnt+=m.qty;var nm=m.name+(m.after?' ('+m.after+')':'');text(48,nm,10.5);if(m.spec)text(54+wide(nm,10.5),m.spec,8.5,false,GREY);num(352,String(m.qty),10.5);num(416,n(m.hp),10.5);num(468,n(h),10.5);num(547-7,(h/HP).toFixed(2),10.5);line('.86 .867 .882');y=+(y-gap).toFixed(2)});
 if(y<120)page();
 y-=6;text(48,'Total',12,true);num(352,String(cnt),12,true);num(468,n(hp),12,true);num(540,(hp/HP).toFixed(2),12,true);
 y-=40;text(48,'Connected load: '+kw(hp)+' / '+n(hp)+' HP',16,true,RED);
